@@ -53,13 +53,18 @@ main { display: flex; gap: 20px; padding: 12px 24px 0; height: 812px; }
   box-shadow: 0 4px 18px rgba(0,0,0,.06);
 }
 .panel-top { display: flex; align-items: center; gap: 14px; }
-.pname {
-  font-size: 30px; font-weight: 800; color: var(--accent); min-width: 150px;
+.who { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+.pname { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1; }
+.sex { display: flex; gap: 5px; }
+.sex button {
+  flex: 1; height: 36px; border-radius: 10px; background: #f3efe9; font-size: 15px; font-weight: 700;
+  border: 2px solid transparent; color: var(--ink); white-space: nowrap; padding: 0 6px;
 }
+.sex button.on { border-color: var(--accent); background: #fff; color: var(--accent); }
 .habits { display: flex; gap: 10px; flex: 1; }
 .habit {
   flex: 1; height: 74px; border-radius: 16px; background: #f3efe9;
-  border: 3px solid transparent; font-size: 18px; white-space: nowrap; font-weight: 700; color: var(--ink);
+  border: 3px solid transparent; font-size: 17px; white-space: nowrap; font-weight: 700; color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   transition: background .15s, border-color .15s, transform .1s;
 }
@@ -70,8 +75,13 @@ main { display: flex; gap: 20px; padding: 12px 24px 0; height: 812px; }
 
 .panel-mid { display: flex; gap: 8px; margin-top: 10px; height: 480px; }
 .person-box, .lungs-box { position: relative; border-radius: 18px; background: #f8f5f0; }
-.person-box { width: 270px; }
-.lungs-box { width: 300px; cursor: zoom-in; }
+.person-box { width: 340px; overflow: hidden; }
+.person-box .box-label { top: 8px; left: auto; right: 10px; width: auto; padding: 3px 12px; background: rgba(255,255,255,.85); border-radius: 10px; }
+.life-cap {
+  position: absolute; left: 8px; right: 8px; bottom: 6px; padding: 5px 10px; border-radius: 12px;
+  background: rgba(20, 22, 28, .78); color: #fff; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.2;
+}
+.lungs-box { width: 250px; cursor: zoom-in; }
 .box-label {
   position: absolute; left: 0; right: 0; top: 8px; text-align: center;
   font-size: 17px; font-weight: 700; color: var(--muted); letter-spacing: .5px; text-transform: uppercase;

@@ -276,144 +276,11 @@ function createLungs(svg) {
   };
 }
 
-/* ================== Человек (SVG) ================== */
-
-function createPerson(svg, shirt) {
-  svg.setAttribute('viewBox', '0 0 280 500');
-  // ноги
-  el('rect', { x: 104, y: 330, width: 32, height: 140, rx: 12, fill: '#3b4a6b' }, svg);
-  el('rect', { x: 144, y: 330, width: 32, height: 140, rx: 12, fill: '#3b4a6b' }, svg);
-  el('ellipse', { cx: 118, cy: 474, rx: 24, ry: 10, fill: '#2a2d35' }, svg);
-  el('ellipse', { cx: 162, cy: 474, rx: 24, ry: 10, fill: '#2a2d35' }, svg);
-
-  const armL = el('rect', { y: 186, width: 24, height: 128, rx: 12, fill: shirt }, svg);
-  const armR = el('rect', { y: 186, width: 24, height: 128, rx: 12, fill: shirt }, svg);
-  const handL = el('circle', { cy: 320, r: 14, class: 'skin' }, svg);
-  const handR = el('circle', { cy: 320, r: 14, class: 'skin' }, svg);
-
-  const torso = el('rect', { y: 172, height: 170, rx: 30, fill: shirt }, svg);
-  const belly = el('ellipse', { cx: 140, cy: 292, rx: 0, ry: 0, fill: shirt }, svg);
-  const neck = el('rect', { x: 126, y: 138, width: 28, height: 40, rx: 8, class: 'skin' }, svg);
-
-  // голова
-  const earL = el('circle', { cx: 86, cy: 98, r: 11, class: 'skin' }, svg);
-  const earR = el('circle', { cx: 194, cy: 98, r: 11, class: 'skin' }, svg);
-  const head = el('ellipse', { cx: 140, cy: 95, rx: 55, ry: 58, class: 'skin' }, svg);
-  const cheeks = el('g', { class: 'fade', opacity: 0 }, svg);
-  el('ellipse', { cx: 110, cy: 118, rx: 13, ry: 8, fill: '#e0565f' }, cheeks);
-  el('ellipse', { cx: 170, cy: 118, rx: 13, ry: 8, fill: '#e0565f' }, cheeks);
-  const hair = el('path', { d: 'M84,96 C78,30 202,30 196,96 C192,70 170,52 140,56 C112,52 88,68 84,96 Z', class: 'tint' }, svg);
-
-  const wrinkles = el('g', { fill: 'none', stroke: '#8a6650', 'stroke-width': 2, 'stroke-linecap': 'round', class: 'fade', opacity: 0 }, svg);
-  ['M116,66 Q140,60 164,66', 'M120,74 Q140,69 160,74', 'M98,90 L92,86', 'M98,96 L91,96', 'M182,90 L188,86', 'M182,96 L189,96',
-    'M118,112 Q114,124 120,132', 'M162,112 Q166,124 160,132'].forEach(d => el('path', { d }, wrinkles));
-
-  const circles = el('g', { class: 'fade', opacity: 0 }, svg);
-  el('ellipse', { cx: 120, cy: 104, rx: 13, ry: 6, fill: '#6b4a5a' }, circles);
-  el('ellipse', { cx: 160, cy: 104, rx: 13, ry: 6, fill: '#6b4a5a' }, circles);
-
-  const eyeW1 = el('ellipse', { cx: 120, cy: 92, rx: 10, ry: 7.5, class: 'tint' }, svg);
-  const eyeW2 = el('ellipse', { cx: 160, cy: 92, rx: 10, ry: 7.5, class: 'tint' }, svg);
-  el('circle', { cx: 121, cy: 92, r: 4.8, fill: '#3b2a20' }, svg);
-  el('circle', { cx: 161, cy: 92, r: 4.8, fill: '#3b2a20' }, svg);
-  el('path', { d: 'M108,78 Q120,72 132,78', fill: 'none', stroke: '#3b2a20', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
-  el('path', { d: 'M148,78 Q160,72 172,78', fill: 'none', stroke: '#3b2a20', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
-  el('path', { d: 'M140,96 Q134,110 140,112', fill: 'none', stroke: '#a8775c', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
-  const nose = el('circle', { cx: 140, cy: 109, r: 6, fill: '#d6454f', class: 'fade', opacity: 0 }, svg);
-
-  const mouth = el('path', { stroke: '#6b2a2a', 'stroke-width': 2.5, 'stroke-linejoin': 'round', class: 'tint' }, svg);
-
-  const sores = el('g', { class: 'fade', opacity: 0 }, svg);
-  [[104, 72], [176, 120], [126, 138], [168, 70], [100, 112], [154, 136]].forEach(([x, y]) =>
-    el('circle', { cx: x, cy: y, r: 4, fill: '#a3473b', stroke: '#e07a62', 'stroke-width': 1.5 }, sores));
-
-  // предметы в руках
-  const itemR = el('g', {}, svg);
-  const itemL = el('g', {}, svg);
-
-  const cig = el('g', {}, itemR);
-  el('rect', { x: 0, y: -4, width: 34, height: 7, rx: 2, fill: '#f5f1e8', stroke: '#bbb', 'stroke-width': 1 }, cig);
-  el('rect', { x: 0, y: -4, width: 10, height: 7, rx: 2, fill: '#d79a4a' }, cig);
-  el('rect', { x: 32, y: -4, width: 4, height: 7, rx: 1, fill: '#f05a24' }, cig);
-  const vape = el('g', {}, itemR);
-  el('rect', { x: 2, y: -26, width: 15, height: 40, rx: 6, fill: '#7b5cff' }, vape);
-  el('rect', { x: 5, y: -34, width: 9, height: 10, rx: 3, fill: '#2b2b33' }, vape);
-  el('rect', { x: 4, y: -12, width: 11, height: 4, fill: '#c6b8ff' }, vape);
-  const smoke = el('g', { class: 'smoke' }, itemR);
-  for (let i = 0; i < 3; i++) el('circle', { cx: 0, cy: 0, r: 7, fill: '#bdbdbd' }, smoke);
-
-  const bottle = el('g', {}, itemL);
-  el('path', { d: 'M-8,-6 L-8,-26 L-4,-32 L-4,-42 L4,-42 L4,-32 L8,-26 L8,-6 Q8,14 0,14 Q-8,14 -8,-6 Z', fill: '#7b4a1c', stroke: '#4b2a0c', 'stroke-width': 2 }, bottle);
-  el('rect', { x: -7, y: -22, width: 14, height: 12, fill: '#f0d58a' }, bottle);
-  const pills = el('g', {}, itemL);
-  el('rect', { x: -16, y: -8, width: 18, height: 9, rx: 4.5, fill: '#e2484f' }, pills);
-  el('rect', { x: -7, y: -8, width: 9, height: 9, rx: 0, fill: '#f6f6f6' }, pills);
-  el('rect', { x: 0, y: 2, width: 18, height: 9, rx: 4.5, fill: '#3e8ed0' }, pills);
-  el('rect', { x: 9, y: 2, width: 9, height: 9, fill: '#f6f6f6' }, pills);
-
-  const cough = el('g', { class: 'cough', opacity: 0 }, svg);
-  el('rect', { x: 176, y: 22, width: 96, height: 36, rx: 18, fill: '#fff', stroke: '#1f2430', 'stroke-width': 2.5 }, cough);
-  const ct = el('text', { x: 224, y: 46, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#1f2430' }, cough);
-  ct.textContent = 'кхе-кхе!';
-  const coughWrap = el('g', { class: 'fade', opacity: 0 }, svg);
-  coughWrap.appendChild(cough);
-  cough.removeAttribute('opacity');
-
-  const skinParts = [handL, handR, neck, earL, earR, head];
-
-  return function update(s, habits) {
-    const sk = s.dmg.skin / 100;
-    // цвет кожи: здоровый → бледно-серый / желтоватый
-    let skin = mix('#f2c29b', '#cdb59c', sk * 1.3);
-    skin = mix(skin, '#b9b0a2', s.drugs * 0.6);
-    skinParts.forEach(p => { p.style.fill = skin; });
-    handR.style.fill = habits.includes('cig') ? mix(skin, '#d9b24a', s.tar * 0.8) : skin;
-    head.setAttribute('rx', (55 + s.alc * 6 - s.drugs * 7).toFixed(1));
-
-    hair.style.fill = mix('#5a3a22', '#8d8a86', Math.min(1, s.y / 40 + sk * 0.35 + s.drugs * 0.3));
-    wrinkles.setAttribute('opacity', Math.min(1, sk * 1.1 + s.y / 60).toFixed(2));
-    circles.setAttribute('opacity', Math.min(0.9, sk * 0.6 + s.drugs * 0.6 + s.alc * 0.4 + s.dmg.brain / 250).toFixed(2));
-    cheeks.setAttribute('opacity', (s.alc * 0.55).toFixed(2));
-    nose.setAttribute('opacity', (s.alc * 0.6).toFixed(2));
-    sores.setAttribute('opacity', Math.max(0, s.drugs * 1.2 - 0.2).toFixed(2));
-    const eyeC = mix('#ffffff', '#f2a3a3', Math.max(s.alc * 0.7, s.drugs * 0.9, s.vape * 0.25));
-    eyeW1.style.fill = eyeC; eyeW2.style.fill = eyeC;
-
-    // настроение
-    const m = (s.health - 55) / 45; // 1 = улыбка, -1 = грусть
-    const yy = 126;
-    mouth.setAttribute('d', `M118,${yy} Q140,${yy + 16 * m} 162,${yy} Q140,${yy + 5 * m} 118,${yy} Z`);
-    mouth.style.fill = mix('#ffffff', '#b98d3c', s.dmg.teeth / 100 * 1.1);
-
-    // фигура
-    const w = 112 - s.drugs * 30 + s.alc * 8;
-    torso.setAttribute('x', 140 - w / 2); torso.setAttribute('width', w);
-    belly.setAttribute('rx', s.alc * 46); belly.setAttribute('ry', s.alc * 36);
-    const lx = 140 - w / 2 - 22, rx = 140 + w / 2 - 2;
-    armL.setAttribute('x', lx); armR.setAttribute('x', rx);
-    handL.setAttribute('cx', lx + 12); handR.setAttribute('cx', rx + 12);
-    itemR.setAttribute('transform', `translate(${rx + 14},318)`);
-    itemL.setAttribute('transform', `translate(${lx + 12},318)`);
-
-    const hasCig = habits.includes('cig'), hasVape = habits.includes('vape');
-    cig.style.display = hasCig ? '' : 'none';
-    vape.style.display = hasVape && !hasCig ? '' : 'none';
-    smoke.style.display = hasCig || hasVape ? '' : 'none';
-    smoke.setAttribute('transform', hasCig ? 'translate(36,-2)' : 'translate(9,-36)');
-    smoke.querySelectorAll('circle').forEach(c => c.setAttribute('fill', hasCig ? '#9a9a9a' : '#e4e4ee'));
-    const hasAlc = habits.includes('alc');
-    bottle.style.display = hasAlc ? '' : 'none';
-    pills.style.display = habits.includes('drugs') && !hasAlc ? '' : 'none';
-
-    coughWrap.setAttribute('opacity', s.dmg.lungs > 30 ? 1 : 0);
-  };
-}
-
 /* ================== Интерфейс ================== */
 
 const people = [
-  { name: 'Человек 1', accent: '#1d9a8a', shirt: '#3fb0a0', habits: [] },
-  { name: 'Человек 2', accent: '#e0662f', shirt: '#f08a4b', habits: ['cig'] },
+  { name: 'Человек 1', accent: '#1d9a8a', sex: 'm', habits: [] },
+  { name: 'Человек 2', accent: '#e0662f', sex: 'm', habits: ['cig'] },
 ];
 let tIndex = 0;
 
@@ -423,14 +290,17 @@ function buildPanel(p, idx) {
   panel.style.setProperty('--accent', p.accent);
   panel.innerHTML = `
     <div class="panel-top">
-      <div class="pname">${p.name}</div>
+      <div class="who">
+        <div class="pname">${p.name}</div>
+        <div class="sex"><button data-s="m">👨 Муж.</button><button data-s="f">👩 Жен.</button></div>
+      </div>
       <div class="habits">
         <button class="habit healthy" data-k="none"><span class="ic">💪</span>Здоровый</button>
         ${SUB_KEYS.map(k => `<button class="habit" data-k="${k}"><span class="ic">${SUBS[k].icon}</span>${SUBS[k].name}</button>`).join('')}
       </div>
     </div>
     <div class="panel-mid">
-      <div class="person-box"><div class="box-label">Внешний вид</div><svg class="person"></svg></div>
+      <div class="person-box"><svg class="person"></svg><div class="box-label">Жизнь</div><div class="life-cap"></div></div>
       <div class="lungs-box"><div class="box-label">Лёгкие</div><svg class="lungs"></svg><div class="zoom-hint">🔍 нажми</div></div>
       <div class="stats">
         <div class="health-big"><div class="num"></div><div class="lbl">общее<br>здоровье</div></div>
@@ -442,7 +312,8 @@ function buildPanel(p, idx) {
   document.getElementById('panels').appendChild(panel);
 
   p.el = panel;
-  p.updPerson = createPerson(panel.querySelector('svg.person'), p.shirt);
+  p.updPerson = createPerson(panel.querySelector('svg.person'), p.accent);
+  panel.querySelectorAll('.sex button').forEach(b => b.addEventListener('click', () => { p.sex = b.dataset.s; render(); }));
   p.updLungs = createLungs(panel.querySelector('svg.lungs'));
   panel.querySelectorAll('.habit').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.k;
@@ -464,7 +335,9 @@ function renderPanel(p, idx) {
     const k = b.dataset.k;
     b.classList.toggle('on', k === 'none' ? p.habits.length === 0 : p.habits.includes(k));
   });
-  p.updPerson(s, p.habits);
+  P.querySelectorAll('.sex button').forEach(b => b.classList.toggle('on', b.dataset.s === p.sex));
+  const L = p.updPerson(s, p.habits, p.sex);
+  P.querySelector('.life-cap').textContent = lifeCaption(p.habits, s.y, L);
   p.updLungs(s);
 
   const num = P.querySelector('.health-big .num');
@@ -608,6 +481,7 @@ document.getElementById('btnPlay').addEventListener('click', () => (timer ? stop
 document.getElementById('btnReset').addEventListener('click', () => {
   stopPlay(); tIndex = 0;
   people[0].habits = []; people[1].habits = ['cig'];
+  people[0].sex = 'm'; people[1].sex = 'm';
   render();
 });
 document.getElementById('btnLungs').addEventListener('click', openOverlay);
@@ -626,6 +500,7 @@ document.addEventListener('keydown', e => {
   ['a', 'b'].forEach((n, i) => {
     if (q.has(n)) people[i].habits = q.get(n).split(',').filter(k => SUB_KEYS.includes(k));
   });
+  if (q.has('g')) q.get('g').split('').forEach((c, i) => { if (people[i] && 'mf'.includes(c)) people[i].sex = c; });
   if (q.has('lungs')) setTimeout(openOverlay, 0);
 })();
 window.addEventListener('resize', fit);
