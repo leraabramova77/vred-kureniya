@@ -2,7 +2,7 @@
 /* Человек и его жизнь вокруг (фон). Использует el(), mix(), rnd() из app.js */
 
 // Насколько привычка «разрушает жизнь» (деньги, работа, семья): [макс., скорость в годах]
-const RUIN = { drugs: [1, 0.7], alc: [0.95, 3], cig: [0.3, 5], vape: [0.25, 5] };
+const RUIN = { drugs: [1, 0.7], alc: [0.95, 3], cig: [0.6, 5], vape: [0.6, 4] };
 
 function lifeState(habits, y) {
   let keep = 1;
@@ -12,7 +12,7 @@ function lifeState(habits, y) {
   }
   const ruin = 1 - keep;
   const grow = 1 - Math.exp(-y / 4);
-  const prosperity = grow * Math.max(0, 1 - ruin * 1.6) * (habits.length ? 0.5 : 1);
+  const prosperity = habits.length ? 0 : grow; // с любой привычкой денег на яхты нет
   return { ruin, prosperity };
 }
 
@@ -100,7 +100,7 @@ function createPerson(svg, accent) {
   dt1.textContent = 'ДОЛГИ';
   const dt2 = el('text', { x: 253, y: 196, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#333', transform: 'rotate(6 253 179)' }, debt);
   dt2.textContent = '−95 000 сом';
-  const sale = el('g', F({}), S);
+  const sale = el('g', F({ transform: 'translate(0,70)' }), S);
   el('rect', { x: -14, y: 170, width: 92, height: 44, fill: '#fff', stroke: '#999', 'stroke-width': 1.5, transform: 'rotate(-5 24 192)' }, sale);
   const st = el('text', { x: 32, y: 190, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: '#222', transform: 'rotate(-5 24 192)' }, sale);
   st.textContent = 'ПРОДАМ МАШИНУ';
@@ -301,6 +301,12 @@ function createPerson(svg, accent) {
   [[104, 72], [176, 120], [168, 70], [100, 112], [182, 86]].forEach(([x, y]) =>
     el('circle', { cx: x, cy: y, r: 4, fill: '#a3473b', stroke: '#e07a62', 'stroke-width': 1.5 }, sores));
 
+  /* ---------- Трахеостома: дырка в горле после удаления гортани ---------- */
+  const stoma = el('g', { class: 'fade', opacity: 0 }, P);
+  el('ellipse', { cx: 140, cy: 168, rx: 11, ry: 7, fill: '#d97a7a' }, stoma);
+  el('ellipse', { cx: 140, cy: 168, rx: 6, ry: 4, fill: '#2a0c0c' }, stoma);
+  el('rect', { x: 150, y: 160, width: 30, height: 12, rx: 6, fill: '#9aa3ad', stroke: '#4a525b', 'stroke-width': 1.5, transform: 'rotate(-20 165 166)' }, stoma);
+
   /* ---------- Предметы в руках ---------- */
   const itemR = el('g', {}, P);
   const itemL = el('g', {}, P);
@@ -335,6 +341,30 @@ function createPerson(svg, accent) {
   const ct = el('text', { x: 234, y: 174, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#1f2430' }, cough);
   ct.textContent = 'кхе-кхе!';
 
+  /* ---------- Голос робота ---------- */
+  const robotWrap = el('g', { class: 'fade', opacity: 0 }, svg);
+  const robot = el('g', {}, robotWrap);
+  el('rect', { x: 184, y: 136, width: 124, height: 50, rx: 10, fill: '#e9f1f7', stroke: '#1f2430', 'stroke-width': 2.5 }, robot);
+  [['БЗЗ… ГО-ВО-РЮ', 156], ['КАК РО-БОТ', 176]].forEach(([t, y]) => {
+    const e = el('text', { x: 246, y, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, 'font-family': 'Courier New, monospace', fill: '#1f2430' }, robot);
+    e.textContent = t;
+  });
+  el('path', { d: 'M184,168 L172,170 L178,162', fill: 'none', stroke: '#1f2430', 'stroke-width': 2 }, robot);
+
+  /* ---------- Горло крупно ---------- */
+  const T = el('g', { transform: 'translate(14,168)', class: 'fade', opacity: 0 }, svg);
+  el('circle', { cx: 0, cy: 0, r: 38, fill: '#fff', stroke: '#c0262d', 'stroke-width': 3 }, T);
+  const tclip = el('clipPath', { id: uid + 'throat' }, defs);
+  el('circle', { cx: 0, cy: 0, r: 36 }, tclip);
+  const TI = el('g', { 'clip-path': `url(#${uid}throat)` }, T);
+  const throatSkin = el('rect', { x: -40, y: -40, width: 80, height: 80, class: 'skin' }, TI);
+  el('ellipse', { cx: -4, cy: 6, rx: 17, ry: 12, fill: '#d97a7a' }, TI);
+  el('ellipse', { cx: -4, cy: 6, rx: 10, ry: 7, fill: '#2a0c0c' }, TI);
+  el('rect', { x: 8, y: -30, width: 16, height: 40, rx: 7, fill: '#9aa3ad', stroke: '#4a525b', 'stroke-width': 2, transform: 'rotate(25 16 -10)' }, TI);
+  el('circle', { cx: 18, cy: -18, r: 3, fill: '#c0262d' }, TI);
+  const tl = el('text', { x: 12, y: 54, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#c0262d', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, T);
+  tl.textContent = 'дырка в горле';
+
   /* ---------- Ногти крупно ---------- */
   const N = el('g', { transform: 'translate(14,74)' }, svg);
   el('circle', { cx: 0, cy: 0, r: 38, fill: '#fff', stroke: '#1f2430', 'stroke-width': 3 }, N);
@@ -358,7 +388,7 @@ function createPerson(svg, accent) {
   const nl = el('text', { x: 0, y: 54, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#1f2430', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, N);
   nl.textContent = 'ногти';
 
-  const skinParts = [handL, handR, neck, earL, earR, head, bald, knee1, knee2, hole, legSkin1, legSkin2, ...fingers];
+  const skinParts = [throatSkin, handL, handR, neck, earL, earR, head, bald, knee1, knee2, hole, legSkin1, legSkin2, ...fingers];
   const show = (e, v) => e.setAttribute('opacity', (+v).toFixed(2));
 
   return function update(s, habits, sex) {
@@ -483,7 +513,13 @@ function createPerson(svg, accent) {
     bottle.style.display = hasAlc ? '' : 'none';
     pills.style.display = habits.includes('drugs') && !hasAlc ? '' : 'none';
 
-    show(coughWrap, s.dmg.lungs > 30 ? 1 : 0);
+    // рак гортани у курильщиков: гортань удалили, говорит через аппарат
+    const hasStoma = hasCig && (s.y >= 19.9 || (hasAlc && s.y >= 9.9));
+    show(stoma, hasStoma ? 1 : 0);
+    show(T, hasStoma ? 1 : 0);
+    show(robotWrap, hasStoma ? 1 : 0);
+    show(coughWrap, !hasStoma && s.dmg.lungs > 30 ? 1 : 0);
+    L.stoma = hasStoma;
     return L;
   };
 }
@@ -495,9 +531,13 @@ function lifeCaption(habits, y, L) {
     if (L.prosperity > 0.3) return '💼 Хорошая работа, копит на мечту';
     return '📚 Учится, занимается спортом, полон сил';
   }
+  if (L.stoma) return '🤖 Рак гортани: говорит только через аппарат';
+  const what = habits.includes('drugs') ? 'на дозу' : habits.includes('alc') ? 'на выпивку'
+    : habits.includes('vape') && !habits.includes('cig') ? 'на вейпы' : 'на сигареты';
   if (L.ruin > 0.7) return habits.includes('drugs')
     ? '🚫 Всё ушло на дозу: долги, ни работы, ни семьи'
-    : '🚫 Всё пропито: ни денег, ни машины, ни работы';
-  if (L.ruin > 0.45) return '📉 Деньги уходят на привычку, начались долги';
-  return '💸 Деньги потихоньку уходят на привычку';
+    : habits.includes('alc') ? '🚫 Всё пропито: ни денег, ни машины, ни работы'
+    : `🚫 Все деньги ушли ${what}, одни долги`;
+  if (L.ruin > 0.45) return `📉 Денег нет: всё уходит ${what}, начались долги`;
+  return `💸 Деньги уходят ${what}`;
 }
