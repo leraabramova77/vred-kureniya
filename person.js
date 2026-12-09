@@ -513,8 +513,8 @@ function createPerson(svg, accent) {
     bottle.style.display = hasAlc ? '' : 'none';
     pills.style.display = habits.includes('drugs') && !hasAlc ? '' : 'none';
 
-    // рак гортани у курильщиков: гортань удалили, говорит через аппарат
-    const hasStoma = hasCig && (s.y >= 19.9 || (hasAlc && s.y >= 9.9));
+    // рак гортани у курильщиков и вейперов: гортань удалили, говорит через аппарат
+    const hasStoma = ((hasCig || hasVape) && s.y >= 19.9) || (hasCig && hasAlc && s.y >= 9.9);
     show(stoma, hasStoma ? 1 : 0);
     show(T, hasStoma ? 1 : 0);
     show(robotWrap, hasStoma ? 1 : 0);
