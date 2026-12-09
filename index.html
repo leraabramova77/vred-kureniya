@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что с тобой будет?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="title">
+      <h1>Что с тобой будет?</h1>
+      <p>Выбери привычки двум людям и посмотри, что с ними станет со временем</p>
+    </div>
+    <div class="head-buttons">
+      <button id="btnLungs" class="big-btn lungs-btn">🫁 Сравнить лёгкие</button>
+      <button id="btnReset" class="big-btn ghost">↺ Сначала</button>
+    </div>
+  </header>
+
+  <main id="panels"></main>
+
+  <footer>
+    <button id="btnPlay" class="play">▶</button>
+    <div class="timeline">
+      <div class="track"><div class="fill" id="trackFill"></div></div>
+      <div class="stops" id="stops"></div>
+    </div>
+  </footer>
+  <div class="note">Модель упрощённая: цифры примерные и показывают общую картину по данным ВОЗ и медицинских исследований. Начальный возраст — 16 лет.</div>
+
+  <div id="overlay" class="hidden">
+    <div class="ov-box">
+      <h2>Лёгкие: <span id="ovTime"></span></h2>
+      <div class="ov-lungs" id="ovLungs"></div>
+      <button id="ovClose" class="big-btn">✕ Закрыть</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
