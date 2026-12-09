@@ -133,7 +133,7 @@ function createPerson(svg, accent) {
   // вейпы
   [[60, 470, 70], [150, 488, -40], [-10, 488, 20], [262, 486, 100]].forEach(([x, y, a], i) => {
     const g = el('g', F({}), G);
-    el('rect', { x, y, width: 12, height: 32, rx: 5, fill: ['#7b5cff', '#ff5ca8', '#2fc4b2', '#ffb02e'][i], transform: `rotate(${a} ${x} ${y})` }, g);
+    el('rect', { x, y, width: 12, height: 32, rx: 5, fill: ['#7b5cff', '#ff5ca8', '#3e7bd6', '#ffb02e'][i], transform: `rotate(${a} ${x} ${y})` }, g);
     label(g, x + 6, y + 20, 'HQD', 7, a + 90);
     litter.vape.push(g);
   });
@@ -303,9 +303,11 @@ function createPerson(svg, accent) {
 
   /* ---------- Трахеостома: дырка в горле после удаления гортани ---------- */
   const stoma = el('g', { class: 'fade', opacity: 0 }, P);
-  el('ellipse', { cx: 140, cy: 168, rx: 11, ry: 7, fill: '#d97a7a' }, stoma);
-  el('ellipse', { cx: 140, cy: 168, rx: 6, ry: 4, fill: '#2a0c0c' }, stoma);
-  el('rect', { x: 150, y: 160, width: 30, height: 12, rx: 6, fill: '#9aa3ad', stroke: '#4a525b', 'stroke-width': 1.5, transform: 'rotate(-20 165 166)' }, stoma);
+  // белая трубка с пластинкой и завязками вокруг шеи
+  el('path', { d: 'M116,164 Q128,160 140,166 Q152,160 164,164', stroke: '#f4f4f4', 'stroke-width': 3, fill: 'none' }, stoma);
+  el('rect', { x: 122, y: 162, width: 36, height: 12, rx: 6, fill: '#ffffff', stroke: '#9aa3ad', 'stroke-width': 1.5 }, stoma);
+  el('circle', { cx: 140, cy: 168, r: 8, fill: '#ffffff', stroke: '#9aa3ad', 'stroke-width': 1.5 }, stoma);
+  el('circle', { cx: 140, cy: 168, r: 3.5, fill: '#cfd6dc', stroke: '#9aa3ad', 'stroke-width': 1 }, stoma);
 
   /* ---------- Предметы в руках ---------- */
   const itemR = el('g', {}, P);
@@ -358,10 +360,13 @@ function createPerson(svg, accent) {
   el('circle', { cx: 0, cy: 0, r: 36 }, tclip);
   const TI = el('g', { 'clip-path': `url(#${uid}throat)` }, T);
   const throatSkin = el('rect', { x: -40, y: -40, width: 80, height: 80, class: 'skin' }, TI);
-  el('ellipse', { cx: -4, cy: 6, rx: 17, ry: 12, fill: '#d97a7a' }, TI);
-  el('ellipse', { cx: -4, cy: 6, rx: 10, ry: 7, fill: '#2a0c0c' }, TI);
-  el('rect', { x: 8, y: -30, width: 16, height: 40, rx: 7, fill: '#9aa3ad', stroke: '#4a525b', 'stroke-width': 2, transform: 'rotate(25 16 -10)' }, TI);
-  el('circle', { cx: 18, cy: -18, r: 3, fill: '#c0262d' }, TI);
+  el('path', { d: 'M-40,-6 Q-20,-12 0,0 Q20,-12 40,-6', stroke: '#f4f4f4', 'stroke-width': 4, fill: 'none' }, TI);
+  el('ellipse', { cx: 0, cy: 4, rx: 22, ry: 15, fill: '#d97a7a' }, TI);
+  el('rect', { x: -28, y: -5, width: 56, height: 18, rx: 9, fill: '#ffffff', stroke: '#8a939c', 'stroke-width': 2 }, TI);
+  el('circle', { cx: -22, cy: 4, r: 2.5, fill: '#cfd6dc' }, TI);
+  el('circle', { cx: 22, cy: 4, r: 2.5, fill: '#cfd6dc' }, TI);
+  el('circle', { cx: 0, cy: 4, r: 13, fill: '#ffffff', stroke: '#8a939c', 'stroke-width': 2 }, TI);
+  el('circle', { cx: 0, cy: 4, r: 6, fill: '#2a0c0c', stroke: '#cfd6dc', 'stroke-width': 2 }, TI);
   const tl = el('text', { x: 12, y: 54, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#c0262d', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, T);
   tl.textContent = 'дырка в горле';
 
